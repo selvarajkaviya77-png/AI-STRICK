@@ -1,0 +1,48 @@
+INTRODUCTION
+The "Indoor Security and Inspection Robot" aims to support safety within homes and buildings through the use of automation, smart sensing, and IoT-style connectivity. Indoor monitoring or surveillance systems have traditionally been based on simple motion-detection systems or simple gas detection systems, however, this project employs intelligent sensors and microcontrollers to integrate an "intelligent agent" capable of "surveilling" an environment, "detecting hazards", and "relaying data" within a single semi-autonomous system. The system aims to minimize human involvement while removing human judgment on the status of an environment and feeds “real-time” security information, which improves overall safety and operational efficiency of various indoor environments.
+
+OBJECTIVES
+
+To develop an AI-based intruder detection system using Raspberry Pi camera or USB webcam integrated with TensorFlow Lite or OpenCV for real-time human and face recognition for implementing an alert mechanism that sends notifications when an unknown person is detected within the monitored area.
+
+To include a self-diagnosis module that monitors the robot’s motor current, battery level, and sensor status for performance and maintenance prediction.
+
+To display a health report on the robot’s LCD such as:
+
+“Motor Left OK ✓ | Gas Sensor Fault ×”
+
+Components Used
+
+Microcontroller: Arduino UNO (ATmega328P)
+
+Sensors: PIR Motion Sensor, Gas Sensor (MQ series), Temperature Sensor (Thermistor), LDR (Light Sensor), Voice Sensor
+
+Actuators: DC Motors with Relay Control
+
+Display: 16x2 LCD Module
+
+AI Interface: Raspberry Pi Camera / USB Webcam
+
+Software Tools: Arduino IDE, TensorFlow Lite / OpenCV
+
+Connectivity: Wi-Fi Module (ESP8266) for IoT-based communication
+
+Power System: Regulated DC Supply with IC 7805 and 7812 Voltage Regulators
+
+WORKING PRINCIPLE
+Operation Process
+
+The robot senses indoor conditions through its sensors, while the camera feed is transmitted to the processing module (Raspberry Pi). 
+
+The AI model categorizes faces as known or unknown. When it identifies an unknown human, it sends a notification through mobile or cloud server. 
+
+The sensors are used to inspect environmental parameters such as gas leakage, temperature, and ambient light level. The sensor network will alert if environmental parameters are outside acceptable values. 
+
+Finally, the self-check system checks on the status of hardware, motors, and sensors that includes output message such as:
+
+"Battery Low × | Gas Sensor OK ✓ | Motor Right OK ✓"
+
+CONCLUSION
+Conclusion
+
+The incorporation of AI-based vision and self-diagnosis enhances the traditional indoor security robot into a smarter, intelligent surveillance platform that uses machine learning to detect for human activity while performing reliability tests on the system. The platform's capabilities of using IoT communication allows it to have an application providing remote monitoring in a simple, reliable, and cost-efficient manner that easily adapts to smart residential and commercial office environments. This project represents a significant advancement toward autonomous, AI-powered indoor security robotics.

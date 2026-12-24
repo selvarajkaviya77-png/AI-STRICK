@@ -1,0 +1,113 @@
+class Proposition:
+"""Class to represent a simple proposition."""
+def init (self, name):
+self.name = name
+def repr (self):
+return self.name
+def hash (self):
+return hash(self.name)
+def eq (self, other):
+return isinstance(other, Proposition) and self.name == other.name
+
+class Not:
+"""Class to represent the negation of a proposition."""
+def init (self, proposition):
+self.proposition = proposition
+def repr (self):
+return f"¬{self.proposition}"
+def hash (self):
+return hash(self.proposition) ^ 1 # Unique hash for negation
+def eq (self, other):
+return isinstance(other, Not) and self.proposition == other.proposition
+
+class And:
+"""Class to represent a conjunction of propositions."""
+def init (self, *propositions):
+self.propositions = propositions
+def repr (self):
+return f"({' ∧ '.join(map(str, self.propositions))})"
+def hash (self):
+return hash(tuple(self.propositions)) # Unique hash based on its elements
+def eq (self, other):
+return isinstance(other, And) and self.propositions == other.propositions
+
+class Or:
+"""Class to represent a disjunction of propositions."""
+def init (self, *propositions):
+self.propositions = propositions
+def repr (self):
+return f"({' ∨ '.join(map(str, self.propositions))})"
+def hash (self):
+return hash(tuple(self.propositions)) # Unique hash based on its elements
+def eq (self, other):
+return isinstance(other, Or) and self.propositions == other.propositions
+
+class KnowledgeBase:
+"""Class to represent a knowledge base for propositional logic."""
+def init (self):
+self.knowledge_base = set() # To store propositions
+self.rules = [] # To store rules for inference
+def add_proposition(self, proposition):
+"""Add a new proposition to the knowledge base."""
+
+26
+
+self.knowledge_base.add(proposition)
+print(f"Added proposition: {proposition}")
+def add_rule(self, premise, conclusion):
+"""Add a rule to the knowledge base."""
+self.rules.append((premise, conclusion))
+print(f"Added rule: If {premise} then {conclusion}")
+def evaluate(self, proposition):
+"""Evaluate a proposition based on the knowledge base."""
+if isinstance(proposition, Not):
+result = not self.evaluate(proposition.proposition)
+print(f"Evaluating NOT {proposition.proposition}: {result}")
+return result
+elif isinstance(proposition, And):
+results = [self.evaluate(p) for p in proposition.propositions]
+result = all(results)
+print(f"Evaluating {proposition}: {result} (Results: {results})")
+return result
+elif isinstance(proposition, Or):
+results = [self.evaluate(p) for p in proposition.propositions]
+result = any(results)
+print(f"Evaluating {proposition}: {result} (Results: {results})")
+return result
+else: # It's a simple proposition
+return proposition in self.knowledge_base
+def infer(self):
+"""Perform inference based on the current knowledge base and rules."""
+added = True
+while added:
+added = False
+for premise, conclusion in self.rules:
+if self.evaluate(premise) and conclusion not in self.knowledge_base:
+self.knowledge_base.add(conclusion)
+added = True
+print(f"Inferred: {conclusion}")
+def show_knowledge(self):
+"""Display the current knowledge base."""
+print("Current Knowledge Base:")
+for prop in self.knowledge_base:
+print(f" - {prop}")
+def main():
+logic_system = KnowledgeBase()
+p_a = Proposition("A")
+p_b = Proposition("B")
+p_c = Proposition("C")
+p_d = Proposition("D")
+p_e = Proposition("E")
+p_f = Proposition("F")
+logic_system.add_proposition(p_a) # Proposition A is true
+logic_system.add_proposition(p_b) # Proposition B is true
+logic_system.add_rule(And(p_a), p_c) # If A then C
+logic_system.add_rule(And(p_b), p_d) # If B then D
+logic_system.add_rule(And(p_c, p_d), p_e) # If C and D then E
+logic_system.add_rule(Or(p_a, Not(p_b)), p_e) # If A or not B then E
+logic_system.add_rule(And(p_c, Not(p_d)), p_f) # If C and not D then F
+logic_system.infer()
+logic_system.show_knowledge()
+
+if name == " main ":
+main()
